@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evangelho Reformado - Ministério de Evangelização</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a472a;
+            --secondary-color: #2e6b41;
+            --accent-color: #d4af37;
+            --light-color: #f5f5f5;
+            --dark-color: #333;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f9f9f9;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Merriweather', serif;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: white;
+            margin: 0;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231a472a"/><text x="50%" y="50%" font-size="20" text-anchor="middle" fill="%23ffffff" font-family="Arial">Imagem de Cruz</text></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #c19c2e;
+        }
+
+        /* About Section */
+        .about {
+            padding: 4rem 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 0.5rem auto;
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Bíblia com CSS */
+        .bible {
+            width: 200px;
+            height: 280px;
+            background: linear-gradient(to right, #8b4513 0%, #a0522d 100%);
+            border-radius: 5px 15px 15px 5px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3), 0 0 0 4px #5d2906, 0 0 0 8px #d4af37;
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s;
+        }
+
+        .bible:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .bible::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 15px;
+            right: 15px;
+            bottom: 20px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 3px;
+        }
+
+        .bible::after {
+            content: 'BÍBLIA SAGRADA';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #d4af37;
+            font-family: 'Merriweather', serif;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .bible-pages {
+            position: absolute;
+            top: 5px;
+            left: -3px;
+            width: 6px;
+            height: 270px;
+            background: linear-gradient(to right, #f5f5dc 0%, #f8f8e0 100%);
+            border-radius: 3px;
+        }
+
+        .cross {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 60px;
+        }
+
+        .cross::before, .cross::after {
+            content: '';
+            position: absolute;
+            background-color: #d4af37;
+        }
+
+        .cross::before {
+            width: 40px;
+            height: 10px;
+            top: 25px;
+            left: 0;
+        }
+
+        .cross::after {
+            width: 10px;
+            height: 60px;
+            top: 0;
+            left: 15px;
+        }
+
+        /* Principles Section */
+        .principles {
+            padding: 4rem 0;
+            background-color: #f0f7f2;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .principle-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .principle-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .principle-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 0;
+            background-color: white;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 1rem;
+        }
+
+        form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .bible {
+                margin-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Evangelho <span>Reformado</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#principles">Princípios</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Proclamando a Graça Soberana de Deus</h2>
+            <p>Um ministério dedicado à evangelização centrada nas doutrinas da graça e na soberania de Deus na salvação.</p>
+            <a href="#contact" class="btn">Participe Conosco</a>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Nós</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Nosso Propósito</h3>
+                    <p>O Evangelho Reformado é um ministério de evangelização dedicado a proclamar as verdades bíblicas da fé reformada. Acreditamos que a salvação é obra exclusiva de Deus, baseada na eleição graciosa, na expiação particular de Cristo, na vocação eficaz do Espírito Santo e na perseverança dos santos.</p>
+                    <p>Nosso alvo é compartilhar as doutrinas da graça de maneira clara, acessível e fiel às Escrituras, para que cada vez mais pessoas possam conhecer o Deus soberano que salva pecadores indignos por Sua misericórdia e graça.</p>
+                    <p>Organizamos eventos, estudos bíblicos, conferências e produzimos materiais que ajudam cristãos a compreender e compartilhar a fé reformada com clareza e convicção.</p>
+                </div>
+                <div class="about-image">
+                    <div class="bible">
+                        <div class="bible-pages"></div>
+                        <div class="cross"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Princípios -->
+    <section class="principles" id="principles">
+        <div class="container">
+            <h2 class="section-title">Princípios da Fé Reformada</h2>
+            <div class="principles-grid">
+                <div class="principle-card">
+                    <div class="principle-icon">S</div>
+                    <h3>Sola Scriptura</h3>
+                    <p>Somente a Escritura é a autoridade suprema para fé e prática, não tradições ou revelações humanas.</p>
+                </div>
+                <div class="principle-card">
+                    <div class="principle-icon">F</div>
+                    <h3>Sola Fide</h3>
+                    <p>A justificação é somente pela fé, não por obras, méritos ou esforços humanos.</p>
+                </div>
+                <div class="principle-card">
+                    <div class="principle-icon">G</div>
+                    <h3>Sola Gratia</h3>
+                    <p>A salvação é somente pela graça de Deus, não por qualquer mérito ou valor no homem.</p>
+                </div>
+                <div class="principle-card">
+                    <div class="principle-icon">C</div>
+                    <h3>Solus Christus</h3>
+                    <p>Somente Cristo é o mediador entre Deus e os homens, não há outro nome pelo qual devamos ser salvos.</p>
+                </div>
+                <div class="principle-card">
+                    <div class="principle-icon">D</div>
+                    <h3>Soli Deo Gloria</h3>
+                    <p>Toda a glória pela salvação pertence somente a Deus, não ao homem ou a qualquer outra criatura.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Fale Conosco</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Entre em Contato</h3>
+                    <p>Tem dúvidas sobre a fé reformada? Gostaria de participar de nossos estudos ou eventos? Entre em contato conosco!</p>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <p>Av. da Reforma, 1515 - Cidade</p>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <p>(11) 99999-9999</p>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">✉️</div>
+                        <p>contato@evangelhoreformado.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Envie uma Mensagem</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Nome</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Assunto</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensagem</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container footer-content">
+            <p>Evangelho Reformado &copy; 2023 - Todos os direitos reservados</p>
+            <div class="social-links">
+                <a href="#">📱</a>
+                <a href="#">💻</a>
+                <a href="#">📷</a>
+            </div>
+            <p>Ministério dedicado à proclamação das doutrinas da graça</p>
+        </div>
+    </footer>
+</body>
+</html>
